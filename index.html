@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ByAFlore · Flores Eternas Hechas a Mano</title>
+  <meta name="description" content="Ramos y cajas de flores eternas artesanales en listón satinado. Diseños que no se marchitan, hechos a mano con amor y listos para regalar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23b86b6b'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f5d8d1'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de anuncio superior (editable desde Admin) -->
+  <div class="announcement-bar" id="announcementBar">
+    Envíos gratis en pedidos mayores a $899 MXN · Hechas a mano para durar siempre
+  </div>
+
+  <!-- Encabezado principal -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" id="brandLogo">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name" id="storeNameDisplay">ByAFlore</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Por qué eternas</a>
+        <a href="#contacto">Pedidos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn admin-trigger" id="openAdminBtn" aria-label="Panel de administradora" title="Administradora">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span class="btn-label-desktop">Admin</span>
+        </button>
+
+        <button type="button" class="icon-btn cart-trigger" id="openCartBtn" aria-label="Abrir bolsa de compras">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Editorial -->
+    <section class="hero">
+      <div class="hero-media">
+        <img src="assets/hero.jpg" alt="Ramo de rosas eternas en tonos rosa antiguo, champán y marfil" class="hero-image" />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="container hero-content">
+        <p class="hero-eyebrow">Atelier artesanal</p>
+        <h1 class="hero-title">Flores que conservan <em>tu momento</em> para siempre</h1>
+        <p class="hero-subtitle">Cada pétalo es elaborado a mano en listón satinado de primera calidad. Un detalle eterno para aniversarios, cumpleaños y días inolvidables.</p>
+        <div class="hero-cta-group">
+          <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
+          <a href="#contacto" class="btn btn-ghost-light">Pedido personalizado</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="catalog-section" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">Nuestra colección</p>
+            <h2 class="section-title">Diseños disponibles</h2>
+          </div>
+          <p class="section-note">Precios en MXN · Pregunta por combinación de colores</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtrar por categoría" id="categoryFilters">
+          <button type="button" class="filter-pill active" data-category="Todos" role="tab" aria-selected="true">Todos</button>
+          <button type="button" class="filter-pill" data-category="Ramos" role="tab" aria-selected="false">Ramos</button>
+          <button type="button" class="filter-pill" data-category="Cajas" role="tab" aria-selected="false">Cajas de lujo</button>
+          <button type="button" class="filter-pill" data-category="Girasoles" role="tab" aria-selected="false">Girasoles</button>
+          <button type="button" class="filter-pill" data-category="Personalizados" role="tab" aria-selected="false">Personalizados</button>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <!-- Renderizado dinámicamente desde app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Valor / Por qué elegirnos -->
+    <section class="values-section" id="nosotros">
+      <div class="container">
+        <div class="values-grid">
+          <article class="value-item">
+            <span class="value-num">01</span>
+            <h3>Hechas a mano</h3>
+            <p>Cada rosa y girasol se moldea pétalo por pétalo con listón satinado y papel de lino fino.</p>
+          </article>
+          <article class="value-item">
+            <span class="value-num">02</span>
+            <h3>Duran para siempre</h3>
+            <p>Sin agua ni marchitamiento. Conservan su forma, brillo y color como el primer día.</p>
+          </article>
+          <article class="value-item">
+            <span class="value-num">03</span>
+            <h3>Hechas a tu gusto</h3>
+            <p>Elige el color del ramo, el listón y agrega una tarjeta con dedicatoria personalizada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA de Pedidos / Contacto -->
+    <section class="custom-cta-section" id="contacto">
+      <div class="container custom-cta-card">
+        <div class="custom-cta-text">
+          <p class="section-eyebrow">Pedidos especiales</p>
+          <h2>¿Imaginas un ramo con tus colores favoritos?</h2>
+          <p>Creamos ramos desde 12 hasta 100 rosas eternas, cajas con dedicatoria y arreglos para graduaciones, bodas o aniversarios. Escríbenos directo por WhatsApp.</p>
+        </div>
+        <a href="#" class="btn btn-primary" id="directWhatsappBtn" target="_blank" rel="noopener">
+          Pedir por WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name" id="footerStoreName">ByAFlore</span>
+        <p>Flores eternas artesanales · Hechas con dedicación en México.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <button type="button" class="footer-admin-link" id="footerAdminBtn">Acceso administradora</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> <span id="copyrightName">ByAFlore</span>. Todos los derechos reservados.</span>
+    </div>
+  </footer>
+
+  <!-- Backdrop compartido para drawers/modales -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Modal de vista rápida de producto -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <button type="button" class="modal-close" id="closeProductModal" aria-label="Cerrar detalle">✕</button>
+    <div class="product-modal-body">
+      <div class="product-modal-media">
+        <img src="" alt="" id="modalImage" />
+      </div>
+      <div class="product-modal-info">
+        <p class="product-category" id="modalCategory"></p>
+        <h3 id="modalTitle"></h3>
+        <p class="product-modal-price" id="modalPrice"></p>
+        <p class="product-modal-desc" id="modalDesc"></p>
+        <div class="product-modal-meta">
+          <span>✓ Incluye papel de envoltura artesanal y moño</span>
+          <span>✓ Tarjeta de dedicatoria sin costo extra</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="modalAddBtn">Agregar a mi bolsa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer del Carrito -->
+  <aside class="drawer cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Tu bolsa de compras" hidden>
+    <div class="drawer-header">
+      <h3>Tu bolsa</h3>
+      <button type="button" class="modal-close static" id="closeCartBtn" aria-label="Cerrar bolsa">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Renderizado dinámicamente -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <div class="field-group">
+        <label for="giftNote">Dedicatoria para tarjeta (opcional)</label>
+        <textarea id="giftNote" rows="2" placeholder="Ej. Feliz aniversario, te quiero mucho..."></textarea>
+      </div>
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0 MXN</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="checkoutWhatsappBtn">
+        Enviar pedido por WhatsApp
+      </button>
+      <p class="drawer-hint">Se abrirá WhatsApp con tu pedido listo para confirmar.</p>
+    </div>
+  </aside>
+
+  <!-- Modal de Login Admin -->
+  <div class="modal modal-sm" id="adminLoginModal" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" hidden>
+    <button type="button" class="modal-close" id="closeAdminLogin" aria-label="Cerrar">✕</button>
+    <div class="admin-login-body">
+      <p class="section-eyebrow">Panel privado</p>
+      <h3 id="adminLoginTitle">Acceso administradora</h3>
+      <p class="admin-login-note">Ingresa tu PIN para editar precios, fotos, textos y productos. (PIN inicial: <strong>1234</strong>)</p>
+      <form id="adminLoginForm">
+        <div class="field-group">
+          <label for="adminPinInput">PIN de acceso</label>
+          <input type="password" id="adminPinInput" inputmode="numeric" placeholder="••••" autocomplete="current-password" required />
+        </div>
+        <p class="form-error" id="adminLoginError" hidden>PIN incorrecto. Intenta de nuevo.</p>
+        <button type="submit" class="btn btn-primary btn-block">Entrar al panel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drawer del Panel de Administradora -->
+  <aside class="drawer admin-drawer" id="adminDrawer" role="dialog" aria-modal="true" aria-label="Panel de administradora" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="admin-eyebrow">Modo edición</p>
+        <h3>Panel de administradora</h3>
+      </div>
+      <button type="button" class="modal-close static" id="closeAdminBtn" aria-label="Cerrar panel">✕</button>
+    </div>
+
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab active" data-tab="productos" role="tab" aria-selected="true">Productos</button>
+      <button type="button" class="admin-tab" data-tab="tienda" role="tab" aria-selected="false">Tienda</button>
+      <button type="button" class="admin-tab" data-tab="respaldo" role="tab" aria-selected="false">Respaldo</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Tab: Productos -->
+      <div class="admin-panel" id="tab-productos">
+        <div class="admin-section-bar">
+          <span class="admin-count" id="adminProductCount">0 productos</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="addNewProductBtn">+ Nuevo producto</button>
+        </div>
+
+        <!-- Editor de producto (crear o editar) -->
+        <form class="admin-editor-card" id="productEditorForm" hidden>
+          <div class="editor-head">
+            <h4 id="editorTitle">Editar producto</h4>
+            <button type="button" class="link-btn" id="cancelEditBtn">Cancelar</button>
+          </div>
+
+          <input type="hidden" id="editProductId" />
+
+          <div class="editor-photo-row">
+            <div class="editor-photo-preview">
+              <img src="" alt="Vista previa" id="editImagePreview" />
+            </div>
+            <div class="editor-photo-controls">
+              <label class="btn btn-secondary btn-sm file-btn" for="editImageFile">
+                Subir foto del celular
+              </label>
+              <input type="file" id="editImageFile" accept="image/*" hidden />
+              <div class="field-group compact">
+                <label for="editImageUrl">o pega un enlace (URL) de imagen</label>
+                <input type="url" id="editImageUrl" placeholder="https://..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="editName">Nombre del producto</label>
+            <input type="text" id="editName" required placeholder="Ej. Ramo Rosa Antiguo (24 rosas)" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="editPrice">Precio (MXN)</label>
+              <input type="number" id="editPrice" required min="1" step="1" placeholder="680" />
+            </div>
+            <div class="field-group">
+              <label for="editCategory">Categoría</label>
+              <select id="editCategory">
+                <option value="Ramos">Ramos</option>
+                <option value="Cajas">Cajas</option>
+                <option value="Girasoles">Girasoles</option>
+                <option value="Personalizados">Personalizados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="editBadge">Etiqueta opcional</label>
+            <input type="text" id="editBadge" placeholder="Ej. Más vendido, Nuevo, Edición especial" />
+          </div>
+
+          <div class="field-group">
+            <label for="editDesc">Descripción</label>
+            <textarea id="editDesc" rows="3" required placeholder="Describe los colores, tamaño y detalles del arreglo..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Guardar cambios</button>
+        </form>
+
+        <!-- Lista de productos -->
+        <div class="admin-product-list" id="adminProductList">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Tab: Configuración de Tienda -->
+      <div class="admin-panel" id="tab-tienda" hidden>
+        <form id="storeSettingsForm" class="admin-settings-form">
+          <div class="field-group">
+            <label for="settingStoreName">Nombre de la tienda</label>
+            <input type="text" id="settingStoreName" required />
+          </div>
+          <div class="field-group">
+            <label for="settingAnnouncement">Barra de anuncio superior</label>
+            <input type="text" id="settingAnnouncement" />
+          </div>
+          <div class="field-group">
+            <label for="settingWhatsapp">Número de WhatsApp (con lada, sin +)</label>
+            <input type="tel" id="settingWhatsapp" placeholder="5215512345678" required />
+            <small class="field-help">Ejemplo para México: 52 + 10 dígitos (ej. 525512345678).</small>
+          </div>
+          <div class="field-group">
+            <label for="settingPin">Nuevo PIN de administradora</label>
+            <input type="password" id="settingPin" inputmode="numeric" minlength="4" placeholder="Dejar vacío para conservar el actual" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Guardar configuración</button>
+        </form>
+      </div>
+
+      <!-- Tab: Respaldo -->
+      <div class="admin-panel" id="tab-respaldo" hidden>
+        <div class="backup-card">
+          <h4>Exportar catálogo</h4>
+          <p>Descarga un archivo de respaldo con todos tus productos, precios, fotos y configuración.</p>
+          <button type="button" class="btn btn-secondary btn-block" id="exportDataBtn">Descargar respaldo (.json)</button>
+        </div>
+        <div class="backup-card">
+          <h4>Importar respaldo</h4>
+          <p>Sube un archivo de respaldo anterior para restaurar tu tienda al instante.</p>
+          <label class="btn btn-secondary btn-block file-btn" for="importDataFile">Seleccionar archivo .json</label>
+          <input type="file" id="importDataFile" accept="application/json" hidden />
+        </div>
+        <div class="backup-card danger">
+          <h4>Restaurar catálogo inicial</h4>
+          <p>Regresa los productos y textos de ejemplo originales de la página.</p>
+          <button type="button" class="btn btn-danger btn-block" id="resetDataBtn">Restaurar valores de fábrica</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast de confirmación -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
