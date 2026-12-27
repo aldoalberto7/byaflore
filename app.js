@@ -2,6 +2,10 @@
   'use strict';
 
   const STORAGE_KEY = 'byaflore_state_v1';
+  const SUPABASE_URL = 'https://rpsmnrfnganyvyddaizi.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_lNfckxHTr-h6VsX8Y1NcGw_MP4BCDIi';
+  const SUPABASE_TABLE = 'store_state';
+  const SUPABASE_ROW_ID = 'main';
 
   const DEFAULT_DATA = {
     settings: {
@@ -98,6 +102,71 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
       showToast('El almacenamiento del navegador está lleno. Usa fotos más ligeras o un enlace.');
+    }
+    pushToCloud();
+  }
+
+  async function syncFromCloud() {
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?id=eq.${SUPABASE_ROW_ID}&select=data`,
+        {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Accept: 'application/json'
+          }
+        }
+      );
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+        const remote = rows[0].data;
+        state = {
+          settings: { ...DEFAULT_DATA.settings, ...(remote.settings || {}) },
+          products: Array.isArray(remote.products) ? remote.products : state.products
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // ignore storage quota errors on read
+        }
+        applyStoreSettings();
+        renderCatalog();
+        updateCartUI();
+      } else {
+        // Seed initial data into Supabase once table exists and is empty
+        pushToCloud(true);
+      }
+    } catch {
+      // Offline or table not yet created — stay on local state silently
+    }
+  }
+
+  async function pushToCloud(silent = false) {
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?on_conflict=id`,
+        {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            'Content-Type': 'application/json',
+            Prefer: 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify({
+            id: SUPABASE_ROW_ID,
+            data: state,
+            updated_at: new Date().toISOString()
+          })
+        }
+      );
+      if (res.ok && !silent) {
+        showToast('Cambios guardados y publicados en línea');
+      }
+    } catch {
+      if (!silent) {
+        showToast('Guardado en este celular (sin conexión a la nube)');
+      }
     }
   }
 
@@ -613,4 +682,5 @@
   applyStoreSettings();
   renderCatalog();
   updateCartUI();
+  syncFromCloud();
 })();
