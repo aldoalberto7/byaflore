@@ -1244,3 +1244,110 @@ a {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* ---------- Seguimiento de Pedidos (Admin) ---------- */
+.admin-filter-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e6ddd6);
+  background: var(--surface, #fff);
+  color: var(--ink, #2b211b);
+  font-size: 0.85rem;
+}
+
+.admin-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-empty-orders {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--muted, #7a6b63);
+  font-size: 0.92rem;
+  border: 1px dashed var(--border, #e6ddd6);
+  border-radius: 12px;
+}
+
+.admin-order-card {
+  border: 1px solid var(--border, #e6ddd6);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-order-card.is-cancelled {
+  opacity: 0.65;
+  background: #faf6f5;
+}
+
+.admin-order-card.is-delivered {
+  border-color: #b7d7c2;
+  background: #f7fbf8;
+}
+
+.admin-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-order-date {
+  margin-left: 8px;
+  font-size: 0.8rem;
+  color: var(--muted, #7a6b63);
+}
+
+.admin-order-total {
+  color: var(--ink, #2b211b);
+  font-size: 0.95rem;
+}
+
+.admin-order-items {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink, #2b211b);
+  line-height: 1.4;
+}
+
+.admin-order-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted, #7a6b63);
+  font-style: italic;
+}
+
+.admin-order-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border, #e6ddd6);
+  flex-wrap: wrap;
+}
+
+.admin-order-paid {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.admin-order-status {
+  flex: 1;
+  min-width: 130px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #e6ddd6);
+  background: var(--surface, #fff);
+  color: var(--ink, #2b211b);
+  font-size: 0.84rem;
+}

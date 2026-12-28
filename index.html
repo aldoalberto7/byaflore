@@ -232,6 +232,7 @@
 
     <div class="admin-tabs" role="tablist">
       <button type="button" class="admin-tab active" data-tab="productos" role="tab" aria-selected="true">Productos</button>
+      <button type="button" class="admin-tab" data-tab="seguimiento" role="tab" aria-selected="false">Seguimiento</button>
       <button type="button" class="admin-tab" data-tab="tienda" role="tab" aria-selected="false">Tienda</button>
       <button type="button" class="admin-tab" data-tab="respaldo" role="tab" aria-selected="false">Respaldo</button>
     </div>
@@ -305,6 +306,24 @@
 
         <!-- Lista de productos -->
         <div class="admin-product-list" id="adminProductList">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Tab: Seguimiento de Pedidos -->
+      <div class="admin-panel" id="tab-seguimiento" hidden>
+        <div class="admin-section-bar">
+          <span class="admin-count" id="adminOrderCount">0 pedidos</span>
+          <select id="adminOrderFilter" class="admin-filter-select" aria-label="Filtrar pedidos por estatus">
+            <option value="Todos">Todos</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En preparación">En preparación</option>
+            <option value="Listo / Enviado">Listo / Enviado</option>
+            <option value="Entregado">Entregado</option>
+            <option value="Cancelado">Cancelado</option>
+          </select>
+        </div>
+        <div class="admin-order-list" id="adminOrderList">
           <!-- Renderizado dinámicamente -->
         </div>
       </div>

@@ -14,6 +14,7 @@
       whatsapp: '526568504576',
       pin: '1234'
     },
+    orders: [],
     products: [
       {
         id: 'p-rosa-antiguo',
@@ -348,12 +349,15 @@
   function sendOrderToWhatsApp() {
     if (!cart.length) return;
     let total = 0;
-    const lines = [`¡Hola ${state.settings.storeName}! Me gustaría hacer este pedido:`];
+    const orderItems = [];
+    const folio = 'BF-' + String(Date.now()).slice(-4);
+    const lines = [`¡Hola ${state.settings.storeName}! Me gustaría hacer este pedido (*Folio: ${folio}*):`];
     cart.forEach((entry) => {
       const p = state.products.find((prod) => prod.id === entry.id);
       if (!p) return;
       const lineTotal = p.price * entry.qty;
       total += lineTotal;
+      orderItems.push({ name: p.name, qty: entry.qty, price: p.price });
       lines.push(`• ${entry.qty}x ${p.name} — ${formatMXN(lineTotal)}`);
     });
     lines.push(`\n*Total estimado:* ${formatMXN(total)}`);
@@ -361,6 +365,21 @@
     if (note) {
       lines.push(`*Dedicatoria:* ${note}`);
     }
+
+    if (!Array.isArray(state.orders)) state.orders = [];
+    state.orders.unshift({
+      id: 'ord-' + Date.now(),
+      folio,
+      createdAt: new Date().toISOString(),
+      items: orderItems,
+      total,
+      note,
+      initialPaid: false,
+      status: 'Pendiente'
+    });
+    saveState();
+    if (isAdminAuthenticated) renderAdminOrders();
+
     const url = `https://wa.me/${sanitizePhone(state.settings.whatsapp)}?text=${encodeURIComponent(lines.join('\n'))}`;
     window.open(url, '_blank', 'noopener');
   }
@@ -369,6 +388,7 @@
   function openAdminEntry() {
     if (isAdminAuthenticated) {
       renderAdminProducts();
+      renderAdminOrders();
       fillStoreSettingsForm();
       openOverlay('adminDrawer');
     } else {
@@ -427,6 +447,101 @@
     }
     form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  function renderAdminOrders() {
+    if (!Array.isArray(state.orders)) state.orders = [];
+    const filterEl = $('adminOrderFilter');
+    const filter = filterEl ? filterEl.value : 'Todos';
+    const list = $('adminOrderList');
+    const countEl = $('adminOrderCount');
+    if (!list || !countEl) return;
+
+    const filtered = filter === 'Todos'
+      ? state.orders
+      : state.orders.filter((o) => o.status === filter);
+
+    countEl.textContent = `${filtered.length} pedido${filtered.length === 1 ? '' : 's'}`;
+
+    if (!filtered.length) {
+      list.innerHTML = `<div class="admin-empty-orders">No hay pedidos ${filter === 'Todos' ? 'registrados aún' : `con estatus "${escapeAttr(filter)}"`}.</div>`;
+      return;
+    }
+
+    const statuses = ['Pendiente', 'En preparación', 'Listo / Enviado', 'Entregado', 'Cancelado'];
+    list.innerHTML = filtered.map((order) => {
+      const dateStr = new Date(order.createdAt).toLocaleString('es-MX', {
+        day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+      });
+      const itemsText = (order.items || []).map((i) => `${i.qty}x ${escapeAttr(i.name)}`).join(', ');
+      const statusClass = order.status === 'Cancelado'
+        ? 'is-cancelled'
+        : order.status === 'Entregado'
+          ? 'is-delivered'
+          : '';
+      return `
+        <div class="admin-order-card ${statusClass}" data-order-id="${escapeAttr(order.id)}">
+          <div class="admin-order-top">
+            <div>
+              <strong>${escapeAttr(order.folio)}</strong>
+              <span class="admin-order-date">${dateStr}</span>
+            </div>
+            <strong class="admin-order-total">${formatMXN(order.total)}</strong>
+          </div>
+          <p class="admin-order-items">${itemsText}</p>
+          ${order.note ? `<p class="admin-order-note">Dedicatoria: "${escapeAttr(order.note)}"</p>` : ''}
+          <div class="admin-order-controls">
+            <label class="admin-order-paid">
+              <input type="checkbox" data-order-paid="${escapeAttr(order.id)}" ${order.initialPaid ? 'checked' : ''} />
+              <span>Pago inicial</span>
+            </label>
+            <select class="admin-order-status" data-order-status="${escapeAttr(order.id)}" aria-label="Estatus del pedido ${escapeAttr(order.folio)}">
+              ${statuses.map((s) => `<option value="${s}" ${order.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-danger btn-sm" data-order-delete="${escapeAttr(order.id)}" aria-label="Eliminar pedido ${escapeAttr(order.folio)}">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  $('adminOrderFilter').addEventListener('change', renderAdminOrders);
+
+  $('adminOrderList').addEventListener('change', (e) => {
+    const paidId = e.target.dataset.orderPaid;
+    const statusId = e.target.dataset.orderStatus;
+    if (!Array.isArray(state.orders)) return;
+
+    if (paidId) {
+      const order = state.orders.find((o) => o.id === paidId);
+      if (order) {
+        order.initialPaid = e.target.checked;
+        saveState();
+        showToast(order.initialPaid ? 'Pago inicial marcado' : 'Pago inicial desmarcado');
+      }
+    } else if (statusId) {
+      const order = state.orders.find((o) => o.id === statusId);
+      if (order) {
+        order.status = e.target.value;
+        saveState();
+        renderAdminOrders();
+        showToast(`Estatus actualizado a "${order.status}"`);
+      }
+    }
+  });
+
+  $('adminOrderList').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-order-delete]');
+    if (!btn) return;
+    const id = btn.dataset.orderDelete;
+    const order = (state.orders || []).find((o) => o.id === id);
+    if (!order) return;
+    if (confirm(`¿Eliminar el pedido ${order.folio} del seguimiento?`)) {
+      state.orders = state.orders.filter((o) => o.id !== id);
+      saveState();
+      renderAdminOrders();
+      showToast('Pedido eliminado del seguimiento');
+    }
+  });
 
   function fillStoreSettingsForm() {
     $('settingStoreName').value = state.settings.storeName;
@@ -517,6 +632,7 @@
     if (entered === String(state.settings.pin)) {
       isAdminAuthenticated = true;
       renderAdminProducts();
+      renderAdminOrders();
       fillStoreSettingsForm();
       openOverlay('adminDrawer');
       showToast('Bienvenida al panel de administradora');
