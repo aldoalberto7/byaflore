@@ -618,13 +618,19 @@
     state.settings.announcement = $('settingAnnouncement').value.trim();
     state.settings.whatsapp = sanitizePhone($('settingWhatsapp').value) || DEFAULT_DATA.settings.whatsapp;
     const newPin = $('settingPin').value.trim();
-    if (newPin.length >= 4) {
+    if (newPin.length > 0 && newPin.length < 4) {
+      showToast('El nuevo PIN debe tener al menos 4 dígitos');
+      $('settingPin').focus();
+      return;
+    }
+    const pinChanged = newPin.length >= 4;
+    if (pinChanged) {
       state.settings.pin = newPin;
     }
     saveState();
     applyStoreSettings();
     $('settingPin').value = '';
-    showToast('Configuración de tienda guardada');
+    showToast(pinChanged ? 'PIN actualizado y configuración guardada' : 'Configuración de tienda guardada');
   });
 
   $('exportDataBtn').addEventListener('click', () => {
